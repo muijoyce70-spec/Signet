@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signet — Prototype</title>
+<style>
+:root{--blue:#1769ff;--ink:#101b42;--muted:#71809c;--line:#e8eef8;--bg:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf3ff,#fff 50%,#e9f2ff);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;padding:24px}
+.phone{width:390px;max-width:100%;height:820px;max-height:calc(100vh - 48px);min-height:620px;background:white;border:8px solid #16213c;border-radius:36px;box-shadow:0 22px 60px #1b4a9b30;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{height:28px;padding:6px 20px;font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+header{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--blue)}
+button{font:inherit;cursor:pointer;border:0}.iconbtn{background:#f1f6ff;border-radius:50%;width:36px;height:36px;color:var(--blue);font-size:18px}
+main{flex:1;overflow:auto;background:#fff;padding-bottom:8px}
+.stories{display:flex;gap:13px;padding:14px 15px;overflow:auto;border-bottom:1px solid var(--line)}
+.story{text-align:center;min-width:58px;font-size:11px;color:var(--muted)}
+.ring{width:54px;height:54px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#1683ff,#8b5cf6);margin:0 auto 5px}
+.avatar{width:100%;height:100%;border-radius:50%;background:#dbeafe;display:grid;place-items:center;font-size:22px;border:2px solid white}
+.post{margin:14px 14px 18px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.posthead{display:flex;align-items:center;gap:9px;padding:12px}.mini{width:34px;height:34px;border-radius:50%;background:#dbeafe;display:grid;place-items:center}
+.name{font-weight:700}.handle{font-size:12px;color:var(--muted)}
+.photo{height:235px;background:linear-gradient(145deg,#b6dcff,#6ca8ff 45%,#dbeafe);display:grid;place-items:center;font-size:70px}
+.actions{display:flex;gap:14px;padding:10px 12px;font-size:20px}.actions button{background:none;color:var(--ink);padding:0}.actions .liked{color:#f04470}
+.caption{padding:0 12px 14px;font-size:13px}.caption b{margin-right:5px}
+.bottom{display:flex;justify-content:space-around;padding:10px 4px 13px;border-top:1px solid var(--line);background:white}
+.nav{background:none;color:#8794ad;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav small{font-size:10px}.nav.active{color:var(--blue)}
+.screen{padding:18px}.screen h2{margin:0 0 16px}.search{background:#f1f5fb;padding:12px;border-radius:13px;color:#8290a8;margin-bottom:14px}
+.profilecover{height:115px;border-radius:18px;background:linear-gradient(130deg,#b8dcff,#2678ff)}.profilepic{font-size:48px;margin-top:-35px}.stats{display:flex;justify-content:space-around;text-align:center;padding:15px 0}.primary{background:var(--blue);color:white;padding:12px 18px;border-radius:12px;width:100%;font-weight:700}.tilegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.tile{height:130px;border-radius:14px;background:linear-gradient(145deg,#c5e4ff,#6daaff);display:grid;place-items:center;font-size:40px}
+input,textarea{width:100%;border:1px solid var(--line);padding:12px;border-radius:12px;margin:8px 0;font:inherit}
+.chatrow{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.toast{position:absolute;bottom:70px;left:15%;width:70%;background:#14244b;color:white;padding:12px;border-radius:12px;text-align:center;display:none}
+</style></head>
+<body><div class="phone">
+<div class="status"><span>9:41</span><span>●●● ▰</span></div>
+<header><div class="logo">S<span>ignet</span></div><div><button class="iconbtn" onclick="toast('Search is a prototype feature')">⌕</button> <button class="iconbtn" onclick="toast('You’re all caught up!')">♧</button></div></header>
+<main id="main"></main>
+<nav class="bottom">
+<button class="nav active" data-page="Home" onclick="go('Home')">⌂<small>Home</small></button>
+<button class="nav" data-page="Explore" onclick="go('Explore')">⌕<small>Explore</small></button>
+<button class="nav" data-page="Create" onclick="go('Create')">＋<small>Create</small></button>
+<button class="nav" data-page="Messages" onclick="go('Messages')">▤<small>Messages</small></button>
+<button class="nav" data-page="Profile" onclick="go('Profile')">♙<small>Profile</small></button>
+</nav><div class="toast" id="toast"></div></div>
+<script>
+const main=document.getElementById('main');
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1800)}
+function go(page){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+if(page==='Home')main.innerHTML=`<div class="stories">${[['＋','Your story'],['👩🏽','Amina'],['👨🏾','Brian'],['👩🏻','Zoe'],['👨🏻','Alex']].map(x=>`<div class="story"><div class="ring"><div class="avatar">${x[0]}</div></div>${x[1]}</div>`).join('')}</div>
+${post('Amina K.','@amina','🌅','Golden hour hits different 💙')}
+${post('Brian M.','@brian','🏞️','Weekend adventures. Where should I go next?')}
+`;
+if(page==='Explore')main.innerHTML=`<div class="screen"><h2>Explore</h2><div class="search">⌕ Search people, posts, hashtags</div><p style="color:#71809c">Trending on Signet</p><div class="tilegrid"><div class="tile">🌄</div><div class="tile">🐶</div><div class="tile">🎨</div><div class="tile">🏙️</div></div></div>`;
+if(page==='Create')main.innerHTML=`<div class="screen"><h2>Create post</h2><textarea id="caption" rows="5" placeholder="What’s happening?"></textarea><div class="tile" style="height:150px" onclick="toast('Photo picker demo')">＋ Add photo</div><br><button class="primary" onclick="publish()">Share post</button></div>`;
+if(page==='Messages')main.innerHTML=`<div class="screen"><h2>Messages</h2><div class="search">⌕ Search chats</div>${[['👩🏽','Amina','Hey! How are you?'],['👨🏾','Brian','That photo is amazing!'],['👩🏻','Zoe','See you soon 😊']].map(x=>`<div class="chatrow"><div class="mini">${x[0]}</div><div><b>${x[1]}</b><div class="handle">${x[2]}</div></div></div>`).join('')}</div>`;
+if(page==='Profile')main.innerHTML=`<div class="screen"><div class="profilecover"></div><div class="profilepic">🧑🏽</div><h2 style="margin:4px 0">Your Name</h2><div class="handle">@yourusername</div><div class="stats"><div><b>12</b><br><small>Posts</small></div><div><b>240</b><br><small>Followers</small></div><div><b>180</b><br><small>Following</small></div></div><button class="primary" onclick="toast('Edit profile demo')">Edit profile</button><p>✨ Sharing my world on Signet</p><div class="tilegrid"><div class="tile">📷</div><div class="tile">🌊</div></div></div>`;
+}
+function post(name,handle,emoji,caption){return `<article class="post"><div class="posthead"><div class="mini">👤</div><div><div class="name">${name}</div><div class="handle">${handle} · 2h</div></div></div><div class="photo">${emoji}</div><div class="actions"><button onclick="like(this)">♡</button><button onclick="toast('Comments demo')">▢</button><button onclick="toast('Share demo')">↗</button><span style="margin-left:auto">♧</span></div><div class="caption"><b>${name}</b>${caption}</div></article>`}
+function like(b){b.classList.toggle('liked');b.textContent=b.classList.contains('liked')?'♥':'♡'}
+function publish(){let c=document.getElementById('caption').value.trim();if(!c){toast('Write something first');return}main.innerHTML=post('You','@you','✨',c);toast('Post shared in this demo!')}
+go('Home');
+</script></div></body></html>
